@@ -1,15 +1,21 @@
+
+
 import mongoose from "mongoose";
-import { ENV } from "./env.js";
+import "dotenv/config"; // 👈 Step 1: Force load .env here
 
 export const connectDB = async () => {
   try {
-    const { MONGO_URI } = ENV;
-    if (!MONGO_URI) throw new Error("MONGO_URI is not set");
+    const connStr = process.env.MONGO_URI;
 
-    const conn = await mongoose.connect(ENV.MONGO_URI);
-    console.log("MONGODB CONNECTED:", conn.connection.host);
+    if (!connStr) {
+      throw new Error("MONGO_URI is not defined in .env file");
+    }
+
+    const conn = await mongoose.connect(connStr);
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+    
   } catch (error) {
-    console.error("Error connection to MONGODB:", error);
-    process.exit(1); // 1 status code means fail, 0 means success
+    console.log("MongoDB connection error:", error.message);
+    process.exit(1);
   }
 };

@@ -1,9 +1,12 @@
-import { Resend } from "resend";
-import { ENV } from "./env.js";
 
-export const resendClient = new Resend(ENV.RESEND_API_KEY);
+import { Resend } from "resend";
+
+// 👇 Direct key daal dein taaki error hat jaye aur kaam aage badhe
+const apiKey = "re_d9t4ncg3_PjfdmVhNAqwbVoTKmX2DcLBM"; 
+
+export const resendClient = new Resend(apiKey);
 
 export const sender = {
-  email: ENV.EMAIL_FROM,
-  name: ENV.EMAIL_FROM_NAME,
+  email: "onboarding@resend.dev",
+  name: "Chatify",
 };
