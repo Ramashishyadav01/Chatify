@@ -2,7 +2,12 @@ import { Navigate, Route, Routes } from "react-router";
 import ChatPage from "./pages/ChatPage";
 import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
+import SettingsPage from "./pages/SettingsPage";
+import AdminDashboard from "./pages/AdminDashboard";
+import IncomingCallPopup from "./components/calling/IncomingCallPopup";
+import CallOverlay from "./components/calling/CallOverlay";
 import { useAuthStore } from "./store/useAuthStore";
+import { useCallStore } from "./store/useCallStore";
 import { useEffect } from "react";
 import PageLoader from "./components/PageLoader";
 
@@ -10,10 +15,17 @@ import { Toaster } from "react-hot-toast";
 
 function App() {
   const { checkAuth, isCheckingAuth, authUser } = useAuthStore();
+  const { setupGroupCallListeners } = useCallStore();
 
   useEffect(() => {
     checkAuth();
   }, [checkAuth]);
+
+  useEffect(() => {
+    if (authUser) {
+      setupGroupCallListeners();
+    }
+  }, [authUser, setupGroupCallListeners]);
 
   if (isCheckingAuth) return <PageLoader />;
 
@@ -28,7 +40,16 @@ function App() {
         <Route path="/" element={authUser ? <ChatPage /> : <Navigate to={"/login"} />} />
         <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to={"/"} />} />
         <Route path="/signup" element={!authUser ? <SignUpPage /> : <Navigate to={"/"} />} />
+        <Route path="/settings" element={authUser ? <SettingsPage /> : <Navigate to={"/login"} />} />
+        <Route
+          path="/admin"
+          element={authUser?.role === "admin" ? <AdminDashboard /> : <Navigate to={"/"} />}
+        />
       </Routes>
+
+      {/* Global calling screens */}
+      <IncomingCallPopup />
+      <CallOverlay />
 
       <Toaster />
     </div>

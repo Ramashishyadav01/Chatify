@@ -1,7 +1,8 @@
 import { useState, useRef } from "react";
-import { LogOutIcon, VolumeOffIcon, Volume2Icon } from "lucide-react";
+import { LogOutIcon, VolumeOffIcon, Volume2Icon, Settings, LayoutDashboard } from "lucide-react";
 import { useAuthStore } from "../store/useAuthStore";
 import { useChatStore } from "../store/useChatStore";
+import { Link } from "react-router";
 
 const mouseClickSound = new Audio("/sounds/mouse-click.mp3");
 
@@ -66,11 +67,32 @@ function ProfileHeader() {
         </div>
 
         {/* BUTTONS */}
-        <div className="flex gap-4 items-center">
+        <div className="flex gap-3 items-center">
+          {/* ADMIN DASHBOARD */}
+          {authUser?.role === "admin" && (
+            <Link
+              to="/admin"
+              className="text-slate-400 hover:text-slate-200 transition-colors"
+              title="Admin Dashboard"
+            >
+              <LayoutDashboard className="size-5" />
+            </Link>
+          )}
+
+          {/* SETTINGS */}
+          <Link
+            to="/settings"
+            className="text-slate-400 hover:text-slate-200 transition-colors"
+            title="Settings"
+          >
+            <Settings className="size-5" />
+          </Link>
+
           {/* LOGOUT BTN */}
           <button
             className="text-slate-400 hover:text-slate-200 transition-colors"
             onClick={logout}
+            title="Logout"
           >
             <LogOutIcon className="size-5" />
           </button>
