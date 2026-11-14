@@ -48,7 +48,15 @@ function LoginPage() {
 
                   {/* PASSWORD INPUT */}
                   <div>
-                    <label className="auth-input-label">Password</label>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="auth-input-label mb-0">Password</label>
+                      <Link
+                        to="/forgot-password"
+                        className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors font-medium"
+                      >
+                        Forgot Password?
+                      </Link>
+                    </div>
                     <div className="relative">
                       <LockIcon className="auth-input-icon" />
 

@@ -4,13 +4,21 @@ import toast from "react-hot-toast";
 import { io } from "socket.io-client";
 import { useChatStore } from "./useChatStore";
 
-const BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:3000" : "/";
+const getBaseURL = () => {
+  if (import.meta.env.MODE !== "development") return "/";
+  const host = typeof window !== "undefined" && window.location.hostname ? window.location.hostname : "localhost";
+  return `http://${host}:3000`;
+};
+
+const BASE_URL = getBaseURL();
 
 export const useAuthStore = create((set, get) => ({
   authUser: null,
   isCheckingAuth: true,
   isSigningUp: false,
   isLoggingIn: false,
+  isSendingResetLink: false,
+  isResettingPassword: false,
   socket: null,
   onlineUsers: [],
 
@@ -55,6 +63,34 @@ export const useAuthStore = create((set, get) => ({
       toast.error(error.response?.data?.message || "Invalid credentials");
     } finally {
       set({ isLoggingIn: false });
+    }
+  },
+
+  forgotPassword: async (email) => {
+    set({ isSendingResetLink: true });
+    try {
+      const res = await axiosInstance.post("/auth/forgot-password", { email });
+      toast.success(res.data.message || "Reset link sent!");
+      return true;
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to send reset link");
+      return false;
+    } finally {
+      set({ isSendingResetLink: false });
+    }
+  },
+
+  resetPassword: async (token, password) => {
+    set({ isResettingPassword: true });
+    try {
+      const res = await axiosInstance.post(`/auth/reset-password/${token}`, { password });
+      toast.success(res.data.message || "Password reset successful!");
+      return true;
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to reset password");
+      return false;
+    } finally {
+      set({ isResettingPassword: false });
     }
   },
 

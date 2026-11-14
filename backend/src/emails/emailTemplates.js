@@ -37,12 +37,60 @@ export function createWelcomeEmailTemplate(name, clientURL) {
     </div>
     
     <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
-      <p>© 2025 Messenger. All rights reserved.</p>
-      <p>
-        <a href="#" style="color: #5B86E5; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
-        <a href="#" style="color: #5B86E5; text-decoration: none; margin: 0 10px;">Terms of Service</a>
-        <a href="#" style="color: #5B86E5; text-decoration: none; margin: 0 10px;">Contact Us</a>
-      </p>
+      <p>© 2025 Chatify. All rights reserved.</p>
+    </div>
+  </body>
+  </html>
+  `;
+}
+
+export function createResetPasswordEmailTemplate(name, resetURL) {
+  return `
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Your Password - Chatify</title>
+  </head>
+  <body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #0f172a;">
+    <div style="background: linear-gradient(to right, #06b6d4, #3b82f6); padding: 30px; text-align: center; border-radius: 12px 12px 0 0;">
+      <h1 style="color: white; margin: 0; font-size: 26px; font-weight: 600;">Chatify Password Reset</h1>
+    </div>
+    <div style="background-color: #1e293b; color: #e2e8f0; padding: 35px; border-radius: 0 0 12px 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+      <p style="font-size: 18px; color: #38bdf8;"><strong>Hello ${name},</strong></p>
+      <p>We received a request to reset your password for your Chatify account.</p>
+      <p>Click the button below to choose a new password. This link will expire in <strong>15 minutes</strong>.</p>
+      
+      <div style="text-align: center; margin: 35px 0;">
+        <a href="${resetURL}" style="background: linear-gradient(to right, #06b6d4, #3b82f6); color: white; text-decoration: none; padding: 14px 32px; border-radius: 50px; font-weight: 600; display: inline-block; box-shadow: 0 4px 12px rgba(6,182,212,0.4);">Reset Password</a>
+      </div>
+      
+      <p style="font-size: 13px; color: #94a3b8;">If you didn't request a password reset, you can safely ignore this email.</p>
+      <p style="margin-top: 25px; margin-bottom: 0; color: #94a3b8;">Best regards,<br>The Chatify Team</p>
+    </div>
+  </body>
+  </html>
+  `;
+}
+
+export function createResetSuccessEmailTemplate(name) {
+  return `
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Password Reset Successful - Chatify</title>
+  </head>
+  <body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #0f172a;">
+    <div style="background: linear-gradient(to right, #10b981, #06b6d4); padding: 30px; text-align: center; border-radius: 12px 12px 0 0;">
+      <h1 style="color: white; margin: 0; font-size: 26px; font-weight: 600;">Password Updated!</h1>
+    </div>
+    <div style="background-color: #1e293b; color: #e2e8f0; padding: 35px; border-radius: 0 0 12px 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+      <p style="font-size: 18px; color: #34d399;"><strong>Hello ${name},</strong></p>
+      <p>Your Chatify account password was successfully updated.</p>
+      <p>If you did not perform this change, please contact support immediately.</p>
+      <p style="margin-top: 25px; margin-bottom: 0; color: #94a3b8;">Best regards,<br>The Chatify Team</p>
     </div>
   </body>
   </html>

@@ -13,9 +13,9 @@ export const generateToken = (userId, res) => {
 
   res.cookie("jwt", token, {
     maxAge: 7 * 24 * 60 * 60 * 1000, // MS
-    httpOnly: true, // prevent XSS attacks: cross-site scripting
-    sameSite: "strict", // CSRF attacks
-    secure: ENV.NODE_ENV === "development" ? false : true,
+    httpOnly: true, // prevent XSS attacks
+    sameSite: "lax", // allow cross-origin dev cookies between localhost and 127.0.0.1
+    secure: ENV.NODE_ENV === "production",
   });
 
   return token;

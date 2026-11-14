@@ -16,6 +16,12 @@ export const connectDB = async () => {
     
   } catch (error) {
     console.log("MongoDB connection error:", error.message);
+    if (error.message.includes("ENOTFOUND") || error.message.includes("querySrv")) {
+      console.log("\n💡 Troubleshooting MongoDB Atlas / DNS Error:");
+      console.log(" 1. Check if your MongoDB Atlas cluster is active (free tier M0 clusters pause after inactivity).");
+      console.log(" 2. Verify that your MONGO_URI in .env matches your Atlas connection string.");
+      console.log(" 3. To run locally, set MONGO_URI=mongodb://127.0.0.1:27017/chatify in .env\n");
+    }
     process.exit(1);
   }
 };

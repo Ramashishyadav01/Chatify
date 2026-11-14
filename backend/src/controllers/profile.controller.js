@@ -1,5 +1,6 @@
 import User from "../models/User.model.js";
 import cloudinary from "../lib/cloudinary.js";
+import { ENV } from "../lib/env.js";
 
 // 1. Get user profile details (inc. privacy & blocked users)
 export const getProfileDetails = async (req, res) => {
@@ -14,7 +15,7 @@ export const getProfileDetails = async (req, res) => {
   }
 };
 
-// 2. Update profile (fullName and DP via Cloudinary)
+// 2. Update profile (fullName and DP via Cloudinary / fallback)
 export const updateProfile = async (req, res) => {
   try {
     const { fullName, profilePic } = req.body;
@@ -24,9 +25,26 @@ export const updateProfile = async (req, res) => {
     if (fullName) updates.fullName = fullName;
 
     if (profilePic) {
-      // If it's base64/url, upload to Cloudinary
-      const uploadResponse = await cloudinary.uploader.upload(profilePic);
-      updates.profilePic = uploadResponse.secure_url;
+      const isCloudinaryConfigured =
+        ENV.CLOUDINARY_CLOUD_NAME &&
+        ENV.CLOUDINARY_CLOUD_NAME !== "your_cloudinary_cloud_name" &&
+        ENV.CLOUDINARY_API_KEY &&
+        ENV.CLOUDINARY_API_KEY !== "your_cloudinary_api_key" &&
+        ENV.CLOUDINARY_API_SECRET &&
+        ENV.CLOUDINARY_API_SECRET !== "your_cloudinary_api_secret";
+
+      if (isCloudinaryConfigured) {
+        try {
+          const uploadResponse = await cloudinary.uploader.upload(profilePic);
+          updates.profilePic = uploadResponse.secure_url;
+        } catch (cloudErr) {
+          console.error("Cloudinary upload error, using raw image fallback:", cloudErr.message);
+          updates.profilePic = profilePic;
+        }
+      } else {
+        // Fallback to storing image data directly when Cloudinary credentials are not set
+        updates.profilePic = profilePic;
+      }
     }
 
     const updatedUser = await User.findByIdAndUpdate(userId, updates, { new: true }).select("-password");

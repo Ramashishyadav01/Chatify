@@ -8,9 +8,11 @@ import User from "../models/User.model.js";
 const app = express();
 const server = http.createServer(app);
 
+const allowedOrigins = [ENV.CLIENT_URL, "http://localhost:5000", "http://127.0.0.1:5000", "http://localhost:5173", "http://127.0.0.1:5173"].filter(Boolean);
+
 const io = new Server(server, {
   cors: {
-    origin: [ENV.CLIENT_URL],
+    origin: allowedOrigins,
     credentials: true,
   },
 });
