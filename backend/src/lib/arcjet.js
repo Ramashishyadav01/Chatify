@@ -3,7 +3,7 @@ import arcjet, { shield, detectBot, slidingWindow } from "@arcjet/node";
 import { ENV } from "./env.js";
 
 const aj = arcjet({
-  key: ENV.ARCJET_KEY,
+  key: ENV.ARCJET_KEY || "ajkey_void_000000000000",
   rules: [
     // Shield protects your app from common attacks e.g. SQL injection
     shield({ mode: "LIVE" }),
