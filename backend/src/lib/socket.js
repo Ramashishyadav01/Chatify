@@ -12,7 +12,12 @@ const allowedOrigins = [ENV.CLIENT_URL, "http://localhost:5000", "http://127.0.0
 
 const io = new Server(server, {
   cors: {
-    origin: allowedOrigins,
+    origin: function (origin, callback) {
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      if (ENV.NODE_ENV === "production") return callback(null, true);
+      callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   },
 });
